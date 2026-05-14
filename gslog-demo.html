@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSLOG — Freight Forwarder | Agencia de Carga Internacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5B2D8E;--s:#7B3FBE;--a:#E91E8C;--d:#0F0F1A;--l:#F8F6FF;--w:#FFFFFF;--ok:#2ECC71;--warn:#F39C12;--mu:rgba(255,255,255,0.6);--fh:'Outfit',sans-serif;--fb:'Inter',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);font-size:16px;line-height:1.7;color:#727275;background:var(--d);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--fh);line-height:1.2;font-weight:700}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;height:auto}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,padding .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(15,15,26,.95);backdrop-filter:blur(20px);padding:12px 48px;border-bottom:1px solid rgba(91,45,142,.3)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:38px;width:auto}
+.logo-css{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:var(--fh);font-weight:900;font-size:1.55rem;color:var(--w);letter-spacing:-.03em}
+.logo-sub{font-family:var(--fb);font-size:.58rem;color:var(--s);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.75);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover{color:var(--w)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;align-items:center;gap:4px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:20px;transition:border-color .2s,color .2s;background:transparent}
+.lang-toggle:hover{border-color:rgba(255,255,255,.45);color:var(--w)}
+.lang-sep{opacity:.35}
+.lang-active{color:var(--a);font-weight:800;text-decoration:underline}
+.nav-wa{display:flex;align-items:center;gap:7px;background:var(--a);color:var(--w);font-size:.78rem;font-weight:700;padding:9px 18px;border-radius:24px;transition:background .2s,transform .2s;white-space:nowrap}
+.nav-wa:hover{background:#c91577;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--w);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(15,15,26,.98);backdrop-filter:blur(20px);z-index:999;padding:96px 40px 48px;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--fh);font-size:2rem;font-weight:700;color:var(--w);padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07);transition:color .2s;display:block}
+.mobile-menu a:hover{color:var(--a)}
+.mobile-bottom{margin-top:auto;display:flex;gap:14px;padding-top:24px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--d)}
+.hero-bg{position:absolute;inset:0;animation:meshMove 14s ease-in-out infinite alternate}
+@keyframes meshMove{
+  0%{background:radial-gradient(ellipse 80% 65% at 15% 25%,rgba(91,45,142,.45) 0%,transparent 60%),radial-gradient(ellipse 55% 55% at 85% 75%,rgba(123,63,190,.32) 0%,transparent 58%),radial-gradient(ellipse 38% 42% at 55% 55%,rgba(233,30,140,.12) 0%,transparent 65%),var(--d)}
+  50%{background:radial-gradient(ellipse 70% 72% at 72% 18%,rgba(91,45,142,.5) 0%,transparent 60%),radial-gradient(ellipse 50% 62% at 8% 82%,rgba(123,63,190,.38) 0%,transparent 58%),radial-gradient(ellipse 60% 32% at 58% 60%,rgba(233,30,140,.15) 0%,transparent 65%),var(--d)}
+  100%{background:radial-gradient(ellipse 88% 52% at 42% 52%,rgba(91,45,142,.37) 0%,transparent 60%),radial-gradient(ellipse 68% 42% at 92% 28%,rgba(123,63,190,.28) 0%,transparent 58%),radial-gradient(ellipse 48% 52% at 28% 72%,rgba(233,30,140,.13) 0%,transparent 65%),var(--d)}
+}
+.hero-map{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 720'%3E%3Cg fill='%23fff' fill-opacity='.9'%3E%3Ccircle cx='120' cy='200' r='3'/%3E%3Ccircle cx='160' cy='180' r='2'/%3E%3Ccircle cx='200' cy='195' r='3'/%3E%3Ccircle cx='240' cy='210' r='2'/%3E%3Ccircle cx='280' cy='200' r='3'/%3E%3Ccircle cx='320' cy='185' r='2'/%3E%3Ccircle cx='360' cy='175' r='3'/%3E%3Ccircle cx='400' cy='180' r='2'/%3E%3Ccircle cx='440' cy='170' r='3'/%3E%3Ccircle cx='480' cy='165' r='2'/%3E%3Ccircle cx='520' cy='160' r='3'/%3E%3Ccircle cx='560' cy='155' r='2'/%3E%3Ccircle cx='600' cy='158' r='3'/%3E%3Ccircle cx='640' cy='162' r='2'/%3E%3Ccircle cx='680' cy='168' r='3'/%3E%3Ccircle cx='720' cy='175' r='2'/%3E%3Ccircle cx='760' cy='172' r='3'/%3E%3Ccircle cx='800' cy='168' r='2'/%3E%3Ccircle cx='840' cy='165' r='3'/%3E%3Ccircle cx='880' cy='170' r='2'/%3E%3Ccircle cx='920' cy='178' r='3'/%3E%3Ccircle cx='960' cy='185' r='2'/%3E%3Ccircle cx='1000' cy='180' r='3'/%3E%3Ccircle cx='1040' cy='175' r='2'/%3E%3Ccircle cx='1080' cy='182' r='3'/%3E%3Ccircle cx='1120' cy='188' r='2'/%3E%3Ccircle cx='1160' cy='192' r='3'/%3E%3Ccircle cx='1200' cy='196' r='2'/%3E%3Ccircle cx='1240' cy='200' r='3'/%3E%3Ccircle cx='1280' cy='195' r='2'/%3E%3Ccircle cx='1320' cy='188' r='3'/%3E%3Ccircle cx='140' cy='250' r='2'/%3E%3Ccircle cx='180' cy='260' r='3'/%3E%3Ccircle cx='220' cy='255' r='2'/%3E%3Ccircle cx='260' cy='265' r='3'/%3E%3Ccircle cx='300' cy='270' r='2'/%3E%3Ccircle cx='340' cy='260' r='3'/%3E%3Ccircle cx='380' cy='255' r='2'/%3E%3Ccircle cx='420' cy='248' r='3'/%3E%3Ccircle cx='460' cy='242' r='2'/%3E%3Ccircle cx='500' cy='238' r='3'/%3E%3Ccircle cx='540' cy='235' r='2'/%3E%3Ccircle cx='580' cy='240' r='3'/%3E%3Ccircle cx='620' cy='248' r='2'/%3E%3Ccircle cx='660' cy='258' r='3'/%3E%3Ccircle cx='700' cy='265' r='2'/%3E%3Ccircle cx='740' cy='260' r='3'/%3E%3Ccircle cx='780' cy='255' r='2'/%3E%3Ccircle cx='820' cy='260' r='3'/%3E%3Ccircle cx='860' cy='268' r='2'/%3E%3Ccircle cx='900' cy='272' r='3'/%3E%3Ccircle cx='940' cy='265' r='2'/%3E%3Ccircle cx='980' cy='258' r='3'/%3E%3Ccircle cx='1020' cy='252' r='2'/%3E%3Ccircle cx='1060' cy='258' r='3'/%3E%3Ccircle cx='1100' cy='265' r='2'/%3E%3Ccircle cx='1140' cy='270' r='3'/%3E%3Ccircle cx='1180' cy='268' r='2'/%3E%3Ccircle cx='1220' cy='262' r='3'/%3E%3Ccircle cx='1260' cy='258' r='2'/%3E%3Ccircle cx='1300' cy='255' r='3'/%3E%3Ccircle cx='280' cy='320' r='3'/%3E%3Ccircle cx='320' cy='330' r='2'/%3E%3Ccircle cx='360' cy='340' r='3'/%3E%3Ccircle cx='400' cy='338' r='2'/%3E%3Ccircle cx='440' cy='332' r='3'/%3E%3Ccircle cx='480' cy='325' r='2'/%3E%3Ccircle cx='520' cy='318' r='3'/%3E%3Ccircle cx='560' cy='320' r='2'/%3E%3Ccircle cx='600' cy='328' r='3'/%3E%3Ccircle cx='640' cy='335' r='2'/%3E%3Ccircle cx='680' cy='340' r='3'/%3E%3Ccircle cx='720' cy='338' r='2'/%3E%3Ccircle cx='760' cy='332' r='3'/%3E%3Ccircle cx='800' cy='325' r='2'/%3E%3Ccircle cx='840' cy='320' r='3'/%3E%3Ccircle cx='880' cy='328' r='2'/%3E%3Ccircle cx='920' cy='336' r='3'/%3E%3Ccircle cx='960' cy='342' r='2'/%3E%3Ccircle cx='1000' cy='338' r='3'/%3E%3Ccircle cx='1040' cy='330' r='2'/%3E%3Ccircle cx='1080' cy='325' r='3'/%3E%3Ccircle cx='340' cy='390' r='2'/%3E%3Ccircle cx='380' cy='400' r='3'/%3E%3Ccircle cx='420' cy='408' r='2'/%3E%3Ccircle cx='460' cy='412' r='3'/%3E%3Ccircle cx='500' cy='408' r='2'/%3E%3Ccircle cx='540' cy='400' r='3'/%3E%3Ccircle cx='580' cy='395' r='2'/%3E%3Ccircle cx='620' cy='398' r='3'/%3E%3Ccircle cx='660' cy='405' r='2'/%3E%3Ccircle cx='700' cy='412' r='3'/%3E%3Ccircle cx='740' cy='415' r='2'/%3E%3Ccircle cx='780' cy='410' r='3'/%3E%3Ccircle cx='820' cy='402' r='2'/%3E%3Ccircle cx='860' cy='395' r='3'/%3E%3Ccircle cx='900' cy='398' r='2'/%3E%3Ccircle cx='940' cy='405' r='3'/%3E%3Ccircle cx='980' cy='410' r='2'/%3E%3Ccircle cx='380' cy='460' r='3'/%3E%3Ccircle cx='420' cy='468' r='2'/%3E%3Ccircle cx='460' cy='475' r='3'/%3E%3Ccircle cx='500' cy='478' r='2'/%3E%3Ccircle cx='540' cy='472' r='3'/%3E%3Ccircle cx='580' cy='465' r='2'/%3E%3Ccircle cx='620' cy='462' r='3'/%3E%3Ccircle cx='660' cy='468' r='2'/%3E%3Ccircle cx='700' cy='475' r='3'/%3E%3Ccircle cx='740' cy='480' r='2'/%3E%3Ccircle cx='780' cy='475' r='3'/%3E%3Ccircle cx='820' cy='468' r='2'/%3E%3Ccircle cx='860' cy='462' r='3'/%3E%3Ccircle cx='900' cy='458' r='2'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 24px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin-bottom:28px;padding:7px 18px;border:1px solid rgba(233,30,140,.3);border-radius:20px}
+.hero-title{font-family:var(--fh);font-size:clamp(2.4rem,5.5vw,4.8rem);font-weight:900;color:var(--w);letter-spacing:-.035em;line-height:1.05;margin-bottom:24px}
+.hero-title .grad{background:linear-gradient(135deg,var(--s),var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.18rem);color:var(--mu);line-height:1.7;margin-bottom:40px;max-width:660px;margin-left:auto;margin-right:auto}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:0}
+.btn-pk{display:inline-flex;align-items:center;gap:8px;background:var(--a);color:var(--w);font-family:var(--fb);font-size:.88rem;font-weight:700;padding:14px 28px;border-radius:32px;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 8px 32px rgba(233,30,140,.38);cursor:pointer;border:none}
+.btn-pk:hover{background:#c91577;transform:translateY(-2px);box-shadow:0 14px 44px rgba(233,30,140,.48)}
+.btn-pk:active{transform:translateY(0)}
+.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--w);font-family:var(--fb);font-size:.88rem;font-weight:700;padding:14px 28px;border-radius:32px;border:2px solid rgba(255,255,255,.28);transition:border-color .2s,background .2s,transform .2s;cursor:pointer}
+.btn-ol:hover{border-color:var(--w);background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn-ol:active{transform:translateY(0)}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:860px;margin-top:72px;padding-top:48px;border-top:1px solid rgba(255,255,255,.08)}
+.stat-item{text-align:center;padding:0 12px}
+.stat-item+.stat-item{border-left:1px solid rgba(255,255,255,.08)}
+.stat-num{font-family:var(--fh);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;color:var(--w);letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.stat-num sup{color:var(--a);font-size:1.4rem}
+.stat-lbl{font-family:var(--fb);font-size:.72rem;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.09em}
+
+/* SECTIONS */
+section{padding:96px 48px}
+.container{max-width:1160px;margin:0 auto}
+.sec-hd{text-align:center;margin-bottom:60px}
+.sec-tag{display:inline-block;font-family:var(--fb);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
+.sec-title{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:900;color:var(--w);letter-spacing:-.03em;margin-bottom:14px}
+.sec-title.dk{color:var(--d)}
+.sec-sub{font-family:var(--fb);font-size:1rem;color:var(--mu);max-width:540px;margin:0 auto;line-height:1.7}
+.sec-sub.dk{color:rgba(15,15,26,.55)}
+
+/* SERVICES */
+.services{background:var(--d)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px;margin:0 auto}
+.svc-card{background:rgba(255,255,255,.03);border:1px solid rgba(91,45,142,.3);border-radius:16px;padding:38px;transition:transform .3s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
+.svc-card:hover{transform:translateY(-5px);border-color:var(--s);box-shadow:0 24px 64px rgba(91,45,142,.22)}
+.svc-ico{font-size:2rem;margin-bottom:18px;display:block;filter:drop-shadow(0 0 14px rgba(233,30,140,.5))}
+.svc-name{font-family:var(--fh);font-size:1.25rem;font-weight:800;color:var(--w);margin-bottom:10px}
+.svc-desc{font-family:var(--fb);font-size:.88rem;color:var(--mu);line-height:1.72;margin-bottom:18px}
+.svc-tags{display:flex;gap:7px;flex-wrap:wrap}
+.svc-tag{font-family:var(--fb);font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--s);padding:4px 10px;border:1px solid rgba(123,63,190,.4);border-radius:12px}
+
+/* ROUTES */
+.routes{background:#0d0b1f}
+.rte-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.rte-card{background:rgba(255,255,255,.03);border:1px solid rgba(91,45,142,.22);border-radius:14px;padding:26px;transition:transform .3s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
+.rte-card:hover{transform:scale(1.025);border-color:var(--s);box-shadow:0 18px 52px rgba(91,45,142,.2)}
+.rte-card.cta{background:linear-gradient(135deg,rgba(233,30,140,.14),rgba(91,45,142,.18));border-color:rgba(233,30,140,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:140px}
+.rte-card.cta:hover{border-color:var(--a);box-shadow:0 18px 52px rgba(233,30,140,.2)}
+.rte-flags{font-size:1.4rem;margin-bottom:10px}
+.rte-name{font-family:var(--fh);font-size:.98rem;font-weight:800;color:var(--w);margin-bottom:6px}
+.rte-time{font-family:var(--fb);font-size:.78rem;color:var(--mu);line-height:1.55}
+.rte-cta-txt{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:var(--w);margin-bottom:14px}
+.rte-btn{display:inline-flex;align-items:center;gap:6px;background:var(--a);color:var(--w);font-family:var(--fb);font-size:.82rem;font-weight:700;padding:9px 20px;border-radius:24px;transition:background .2s,transform .2s}
+.rte-btn:hover{background:#c91577;transform:translateY(-1px)}
+
+/* TRACKING */
+.tracking{background:var(--d)}
+.trk-wrap{max-width:640px;margin:0 auto 36px}
+.trk-form{display:flex;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:7px}
+.trk-input{flex:1;background:transparent;border:none;outline:none;font-family:var(--fb);font-size:.95rem;color:var(--w);padding:10px 12px}
+.trk-input::placeholder{color:rgba(255,255,255,.32)}
+.trk-btn{background:var(--a);color:var(--w);font-family:var(--fb);font-size:.85rem;font-weight:700;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
+.trk-btn:hover{background:#c91577;transform:translateY(-1px)}
+.trk-hint{text-align:center;font-family:var(--fb);font-size:.75rem;color:rgba(255,255,255,.32);margin-top:9px}
+.trk-hint b{color:var(--s);cursor:pointer;font-weight:600}
+.trk-spinner{text-align:center;padding:40px;display:none}
+.trk-spinner.on{display:block}
+.spin{width:38px;height:38px;border:3px solid rgba(123,63,190,.3);border-top-color:var(--s);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.trk-result{max-width:760px;margin:0 auto;display:none}
+.trk-result.on{display:block;animation:fadeUp .4s ease}
+.trk-err{text-align:center;padding:28px;display:none;color:rgba(255,255,255,.55);font-family:var(--fb);font-size:.88rem}
+.trk-err.on{display:block}
+.trk-err b{color:var(--a)}
+.ship-card{background:rgba(255,255,255,.03);border:1px solid rgba(91,45,142,.38);border-radius:16px;padding:30px}
+.ship-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:14px}
+.ship-num{font-family:var(--fh);font-size:1.35rem;font-weight:900;color:var(--w);letter-spacing:-.02em}
+.ship-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--fb);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:20px}
+.badge-transit{background:rgba(243,156,18,.14);color:var(--warn);border:1px solid rgba(243,156,18,.3)}
+.badge-arriving{background:rgba(46,204,113,.14);color:var(--ok);border:1px solid rgba(46,204,113,.3)}
+.ship-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px;padding:18px;background:rgba(255,255,255,.025);border-radius:10px}
+.meta-item{display:flex;flex-direction:column;gap:3px}
+.meta-lbl{font-family:var(--fb);font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.32)}
+.meta-val{font-family:var(--fb);font-size:.85rem;color:var(--w);font-weight:500}
+.timeline{display:flex;flex-direction:column}
+.tl-step{display:flex;gap:14px;align-items:flex-start;opacity:0;transform:translateX(-18px);transition:opacity .4s ease,transform .4s ease}
+.tl-step.on{opacity:1;transform:translateX(0)}
+.tl-ico{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:32px}
+.tl-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;position:relative;z-index:1}
+.tl-dot.done{background:rgba(46,204,113,.18);border:2px solid var(--ok);color:var(--ok)}
+.tl-dot.now{background:rgba(243,156,18,.18);border:2px solid var(--warn);color:var(--warn);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,156,18,.45)}70%{box-shadow:0 0 0 10px rgba(243,156,18,0)}100%{box-shadow:0 0 0 0 rgba(243,156,18,0)}}
+.tl-dot.wait{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.14);color:rgba(255,255,255,.28)}
+.tl-line{width:2px;height:28px;margin:2px auto;background:rgba(255,255,255,.08)}
+.tl-line.done{background:linear-gradient(to bottom,var(--ok),rgba(46,204,113,.25))}
+.tl-body{flex:1;padding-bottom:22px}
+.tl-title{font-family:var(--fh);font-size:.92rem;font-weight:700;color:var(--w);margin-bottom:3px}
+.tl-step.wait .tl-title{color:rgba(255,255,255,.38)}
+.tl-step.now .tl-title{color:var(--warn)}
+.tl-date{font-family:var(--fb);font-size:.75rem;color:rgba(255,255,255,.38)}
+
+/* QUOTE */
+.quote{background:linear-gradient(135deg,#3a1860 0%,#1a0b30 100%)}
+.qform{max-width:760px;margin:0 auto}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.flbl{font-family:var(--fb);font-size:.78rem;font-weight:600;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.07em}
+.fc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:11px 15px;font-family:var(--fb);font-size:.88rem;color:var(--w);transition:border-color .2s,background .2s;outline:none;width:100%}
+.fc::placeholder{color:rgba(255,255,255,.28)}
+.fc:focus{border-color:var(--a);background:rgba(255,255,255,.1)}
+.fc option{background:#1a0b30;color:var(--w)}
+textarea.fc{min-height:96px;resize:vertical}
+.rg{display:flex;gap:10px;flex-wrap:wrap}
+.rl{display:flex;align-items:center;gap:8px;font-family:var(--fb);font-size:.85rem;color:rgba(255,255,255,.65);cursor:pointer;padding:8px 15px;border:1px solid rgba(255,255,255,.14);border-radius:8px;transition:border-color .2s,color .2s,background .2s}
+.rl:hover{border-color:var(--a);color:var(--w)}
+.rl input{accent-color:var(--a)}
+.fsub{text-align:center;margin-top:28px}
+.fsuccess{display:none;text-align:center;padding:28px;background:rgba(46,204,113,.09);border:1px solid rgba(46,204,113,.28);border-radius:12px;margin-top:22px}
+.fsuccess.on{display:block;animation:fadeUp .4s ease}
+.fsuccess p{font-family:var(--fb);color:var(--ok);font-size:.95rem;line-height:1.6}
+
+/* WHY */
+.why{background:var(--l)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:880px;margin:0 auto}
+.why-card{background:var(--w);border-radius:16px;padding:32px;box-shadow:0 4px 26px rgba(91,45,142,.09);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 18px 52px rgba(91,45,142,.16)}
+.why-ico{font-size:1.9rem;margin-bottom:14px;display:block}
+.why-ttl{font-family:var(--fh);font-size:1.12rem;font-weight:800;color:var(--d);margin-bottom:9px}
+.why-desc{font-family:var(--fb);font-size:.86rem;color:#666;line-height:1.72}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--d)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1080px;margin:0 auto}
+.test-card{background:rgba(255,255,255,.03);border-radius:16px;padding:30px;border-left:4px solid var(--p);transition:transform .3s cubic-bezier(.4,0,.2,1),border-color .3s}
+.test-card:hover{transform:translateY(-4px);border-left-color:var(--a)}
+.stars{display:flex;gap:3px;margin-bottom:14px}
+.star{color:var(--a);font-size:.95rem}
+.test-txt{font-family:var(--fb);font-size:.87rem;color:rgba(255,255,255,.72);line-height:1.78;margin-bottom:18px;font-style:italic}
+.test-author{}
+.auth-name{font-family:var(--fh);font-size:.92rem;font-weight:800;color:var(--w)}
+.auth-role{font-family:var(--fb);font-size:.74rem;color:rgba(255,255,255,.42);margin-top:2px}
+.auth-co{font-family:var(--fb);font-size:.74rem;color:var(--a);font-weight:600;margin-top:1px}
+
+/* TEAM */
+.team{background:var(--l)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:980px;margin:0 auto}
+.team-card{text-align:center}
+.team-photo{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--p),var(--s),var(--a));display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:rgba(255,255,255,.55);box-shadow:0 8px 32px rgba(91,45,142,.28)}
+.team-name{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--d);margin-bottom:4px}
+.team-ttl{font-family:var(--fb);font-size:.76rem;color:var(--p);font-weight:600}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,#160a28 0%,var(--d) 100%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:980px;margin:0 auto;align-items:start}
+.c-info h3{font-family:var(--fh);font-size:1.45rem;font-weight:900;color:var(--w);margin-bottom:28px}
+.c-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.c-icon{font-size:1.15rem;flex-shrink:0;margin-top:3px}
+.c-detail{display:flex;flex-direction:column;gap:3px}
+.c-lbl{font-family:var(--fb);font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.32)}
+.c-val{font-family:var(--fb);font-size:.88rem;color:rgba(255,255,255,.78)}
+.c-val a{color:var(--a);transition:color .2s}
+.c-val a:hover{color:#ff5ab3}
+.map-box{background:rgba(91,45,142,.1);border:1px solid rgba(91,45,142,.28);border-radius:16px;padding:40px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.map-ico{font-size:2.8rem;opacity:.55}
+.map-addr{font-family:var(--fb);font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.65}
+.map-link{display:inline-flex;align-items:center;gap:6px;color:var(--a);font-family:var(--fb);font-size:.82rem;font-weight:700;padding:10px 20px;border:1px solid rgba(233,30,140,.38);border-radius:24px;transition:background .2s,border-color .2s}
+.map-link:hover{background:rgba(233,30,140,.1);border-color:var(--a)}
+
+/* FOOTER */
+footer{background:#07070E;padding:60px 48px 0}
+.foot-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px;max-width:1100px;margin:0 auto;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.06)}
+.foot-brand img{height:32px;width:auto;margin-bottom:14px;display:block}
+.foot-logo{margin-bottom:14px}
+.foot-logo-name{font-family:var(--fh);font-weight:900;font-size:1.35rem;color:var(--w);letter-spacing:-.03em}
+.foot-logo-sub{font-family:var(--fb);font-size:.57rem;color:var(--s);text-transform:uppercase;letter-spacing:.13em;font-weight:600;display:block;margin-top:2px}
+.foot-blurb{font-family:var(--fb);font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.72;margin-bottom:22px;max-width:250px}
+.foot-social{display:flex;gap:10px}
+.soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:.78rem;color:rgba(255,255,255,.55);transition:background .2s,color .2s,border-color .2s}
+.soc:hover{background:rgba(233,30,140,.18);color:var(--a);border-color:rgba(233,30,140,.38)}
+.foot-col h4{font-family:var(--fh);font-size:.82rem;font-weight:800;color:var(--w);text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{font-family:var(--fb);font-size:.82rem;color:rgba(255,255,255,.42);transition:color .2s}
+.foot-links a:hover{color:var(--a)}
+.foot-ci{font-family:var(--fb);font-size:.82rem;color:rgba(255,255,255,.42);line-height:1.65;margin-bottom:9px}
+.foot-ci a{color:rgba(255,255,255,.42);transition:color .2s}
+.foot-ci a:hover{color:var(--a)}
+.foot-bot{max-width:1100px;margin:0 auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-family:var(--fb);font-size:.75rem;color:rgba(255,255,255,.22)}
+
+/* FLOATS */
+.float-wa{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;box-shadow:0 6px 26px rgba(37,211,102,.42);transition:transform .2s,box-shadow .2s}
+.float-wa:hover{transform:scale(1.12);box-shadow:0 10px 36px rgba(37,211,102,.54)}
+.float-wa svg{width:26px;height:26px;fill:white}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.4,0,.2,1)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.r1{transition-delay:.1s}.r2{transition-delay:.2s}.r3{transition-delay:.3s}.r4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  section{padding:72px 24px}
+  .nav{padding:16px 24px}
+  .nav.scrolled{padding:10px 24px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat-item+.stat-item{border-left:none}
+  .stat-item:nth-child(2){border-left:1px solid rgba(255,255,255,.08)}
+  .stat-item:nth-child(3){border-top:1px solid rgba(255,255,255,.08);padding-top:24px;margin-top:24px}
+  .stat-item:nth-child(4){border-left:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.08);padding-top:24px;margin-top:24px}
+  .svc-grid{grid-template-columns:1fr}
+  .rte-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .frow{grid-template-columns:1fr}
+  .foot-main{grid-template-columns:1fr;gap:28px}
+  .foot-bot{flex-direction:column;text-align:center}
+  .ship-meta{grid-template-columns:1fr}
+  footer{padding:48px 24px 0}
+}
+@media(max-width:600px){
+  .hero-ctas{flex-direction:column;align-items:center}
+  .rte-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+}
+@media(max-width:375px){
+  .hero-title{font-size:2rem}
+  .sec-title{font-size:1.75rem}
+}
+
+/* HERO VIDEO SLIDER */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(91,45,142,.82) 0%,rgba(59,26,120,.75) 45%,rgba(233,30,140,.45) 100%);z-index:1}
+.hero-slider{position:relative;z-index:2;text-align:center;width:100%;max-width:1000px;padding:0 80px;display:flex;flex-direction:column;align-items:center;margin-bottom:0}
+.hero-slide{display:none;width:100%}
+.hero-slide.active{display:block;animation:slideIn .65s cubic-bezier(.4,0,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.hero-slide h1{font-family:var(--fh);font-size:clamp(2rem,4.2vw,3.8rem);font-weight:400;color:rgba(255,255,255,.92);line-height:1.25;letter-spacing:-.02em}
+.hero-slide h1 strong{font-weight:800;color:#fff}
+.slider-prev,.slider-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;font-size:2rem;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;z-index:3;padding:0}
+.slider-prev{left:0}
+.slider-next{right:0}
+.slider-prev:hover,.slider-next:hover{background:rgba(233,30,140,.38);border-color:rgba(233,30,140,.6)}
+.slider-dots{display:flex;gap:9px;justify-content:center;margin-top:28px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:background .25s,transform .25s}
+.dot.active{background:var(--a);transform:scale(1.25)}
+
+/* FOOTER FOLLOW US / MEMBER OF */
+.foot-follow-lbl{font-family:var(--fb);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--a);margin-bottom:10px}
+.foot-members{margin-top:22px;padding-top:18px;border-top:1px solid rgba(233,30,140,.32)}
+.foot-member-lbl{font-family:var(--fb);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--a);margin-bottom:12px}
+.foot-member-logos{display:flex;gap:12px;align-items:center}
+.member-logo{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:contain;padding:4px;flex-shrink:0}
+
+/* LOGISTICS IMAGE BAND */
+.logistics-band{position:relative;height:380px;overflow:hidden}
+.logistics-band img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.logistics-band-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(91,45,142,.72) 0%,rgba(15,15,26,.55) 60%,rgba(233,30,140,.28) 100%)}
+.logistics-band-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.logistics-band-content h2{font-family:var(--fh);font-size:clamp(1.6rem,3vw,2.6rem);font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
+.logistics-band-content p{font-family:var(--fb);font-size:clamp(.9rem,1.4vw,1.05rem);color:rgba(255,255,255,.78);max-width:560px;line-height:1.65}
+@media(max-width:600px){.logistics-band{height:260px}}
+
+/* TEAM GROUP PHOTO */
+.team-photo-wrap{text-align:center}
+.team-group-photo{width:100%;max-width:860px;border-radius:16px;display:block;margin:0 auto;box-shadow:0 24px 64px rgba(91,45,142,.25)}
+
+@media(max-width:600px){
+  .hero-slider{padding:0 52px}
+  .slider-prev,.slider-next{width:38px;height:38px;font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="Brand Assets/gslog_logo_1-300x140.png" alt="GSLOG" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="logo-css" style="display:none">
+      <span class="logo-name">gslog</span>
+      <span class="logo-sub">Freight Forwarder</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services" data-es="Servicios" data-en="Services">Servicios</a></li>
+    <li><a href="#routes" data-es="Rutas" data-en="Routes">Rutas</a></li>
+    <li><a href="#tracking" data-es="Seguimiento" data-en="Tracking">Seguimiento</a></li>
+    <li><a href="#about" data-es="Nosotros" data-en="About">Nosotros</a></li>
+    <li><a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="Toggle language">
+      <span id="lang-es" class="lang-active">ES</span>
+      <span class="lang-sep">|</span>
+      <span id="lang-en">EN</span>
+    </button>
+    <a href="https://wa.me/51970124977" target="_blank" class="nav-wa">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span data-es="WhatsApp" data-en="WhatsApp">WhatsApp</span>
+    </a>
+  </div>
+  <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMenu()" data-es="Servicios" data-en="Services">Servicios</a>
+  <a href="#routes" onclick="closeMenu()" data-es="Rutas" data-en="Routes">Rutas</a>
+  <a href="#tracking" onclick="closeMenu()" data-es="Seguimiento" data-en="Tracking">Seguimiento</a>
+  <a href="#about" onclick="closeMenu()" data-es="Nosotros" data-en="About">Nosotros</a>
+  <a href="#contact" onclick="closeMenu()" data-es="Contacto" data-en="Contact">Contacto</a>
+  <div class="mobile-bottom">
+    <a href="https://wa.me/51970124977" target="_blank" class="btn-pk" style="font-size:.82rem;padding:10px 20px">
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="inicio.webm" type="video/webm">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-slider" id="hero-slider">
+    <div class="hero-slide active">
+      <h1><span data-es="La " data-en="The ">La </span><strong><span data-es="solución logística perfecta" data-en="perfect logistic solution">solución logística perfecta</span></strong><span data-es=" para tu negocio." data-en=" for your business."> para tu negocio.</span></h1>
+    </div>
+    <div class="hero-slide">
+      <h1><span data-es="Más que un " data-en="More than a ">Más que un </span><strong><span data-es="proveedor logístico" data-en="logistic provider">proveedor logístico</span></strong><span data-es=", somos tu " data-en=", we are your ">, somos tu </span><strong><span data-es="socio estratégico" data-en="strategic partner">socio estratégico</span></strong><span data-es=" hacia el éxito." data-en=" towards success."> hacia el éxito.</span></h1>
+    </div>
+    <div class="hero-slide">
+      <h1><strong><span data-es="Innovación" data-en="Innovation">Innovación</span></strong><span data-es=" y " data-en=" and "> y </span><strong><span data-es="seguridad" data-en="safety">seguridad</span></strong><span data-es=" en cada paso de tu cadena de suministro." data-en=" at every step of your supply chain."> en cada paso de tu cadena de suministro.</span></h1>
+    </div>
+    <button class="slider-prev" onclick="sliderMove(-1)" aria-label="Previous">&#8249;</button>
+    <button class="slider-next" onclick="sliderMove(1)" aria-label="Next">&#8250;</button>
+    <div class="slider-dots" id="slider-dots">
+      <span class="dot active" onclick="showSlide(0)"></span>
+      <span class="dot" onclick="showSlide(1)"></span>
+      <span class="dot" onclick="showSlide(2)"></span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num"><span class="count" data-target="13">0</span><sup>+</sup></div>
+      <div class="stat-lbl" data-es="Años de Experiencia" data-en="Years of Experience">Años de Experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count" data-target="500">0</span><sup>+</sup></div>
+      <div class="stat-lbl" data-es="Clientes Satisfechos" data-en="Satisfied Clients">Clientes Satisfechos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count" data-target="3">0</span></div>
+      <div class="stat-lbl" data-es="Modos de Transporte" data-en="Transport Modes">Modos de Transporte</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count" data-target="50">0</span><sup>+</sup></div>
+      <div class="stat-lbl" data-es="Países Conectados" data-en="Countries Connected">Países Conectados</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Lo que hacemos" data-en="What we do">Lo que hacemos</div>
+      <h2 class="sec-title" data-es="Nuestros Servicios" data-en="Our Services">Nuestros Servicios</h2>
+      <p class="sec-sub" data-es="Soluciones logísticas completas para importadores y exportadores que buscan eficiencia, seguridad y confianza." data-en="Complete logistics solutions for importers and exporters seeking efficiency, security, and trust.">Soluciones logísticas completas para importadores y exportadores que buscan eficiencia, seguridad y confianza.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal r1">
+        <span class="svc-ico">🚢✈️🚛</span>
+        <div class="svc-name" data-es="Transporte Internacional" data-en="International Cargo">Transporte Internacional</div>
+        <p class="svc-desc" data-es="Marítimo, aéreo y terrestre — cubrimos todas las rutas con eficiencia y seguridad total. Conectamos Perú con el mundo en cada envío." data-en="Maritime, air, and ground — we cover all routes with full efficiency and security. Connecting Peru with the world on every shipment.">Marítimo, aéreo y terrestre — cubrimos todas las rutas con eficiencia y seguridad total. Conectamos Perú con el mundo en cada envío.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">FCL</span>
+          <span class="svc-tag">LCL</span>
+          <span class="svc-tag" data-es="Aéreo Express" data-en="Express Air">Aéreo Express</span>
+          <span class="svc-tag" data-es="Terrestre" data-en="Ground">Terrestre</span>
+        </div>
+      </div>
+      <div class="svc-card reveal r2">
+        <span class="svc-ico">📦</span>
+        <div class="svc-name" data-es="Logística Integral" data-en="Comprehensive Logistics">Logística Integral</div>
+        <p class="svc-desc" data-es="Agencia aduanera, almacenamiento de carga y coordinación completa de tu cadena de suministro. Un solo socio para toda la operación." data-en="Customs agency, cargo storage, and full coordination of your supply chain. One partner for the entire operation.">Agencia aduanera, almacenamiento de carga y coordinación completa de tu cadena de suministro. Un solo socio para toda la operación.</p>
+        <div class="svc-tags">
+          <span class="svc-tag" data-es="Aduana" data-en="Customs">Aduana</span>
+          <span class="svc-tag" data-es="Almacenamiento" data-en="Storage">Almacenamiento</span>
+          <span class="svc-tag" data-es="Supply Chain" data-en="Supply Chain">Supply Chain</span>
+        </div>
+      </div>
+      <div class="svc-card reveal r3">
+        <span class="svc-ico">🛡️</span>
+        <div class="svc-name" data-es="Seguro de Carga" data-en="Cargo Insurance">Seguro de Carga</div>
+        <p class="svc-desc" data-es="Protegemos tu inversión en cada etapa del trayecto. Cobertura completa, sin sorpresas, para que tu carga llegue tranquila a destino." data-en="We protect your investment at every stage of the journey. Full coverage, no surprises, so your cargo arrives safely at its destination.">Protegemos tu inversión en cada etapa del trayecto. Cobertura completa, sin sorpresas, para que tu carga llegue tranquila a destino.</p>
+        <div class="svc-tags">
+          <span class="svc-tag" data-es="Todo Riesgo" data-en="All Risk">Todo Riesgo</span>
+          <span class="svc-tag" data-es="Avería Particular" data-en="Particular Average">Avería Particular</span>
+        </div>
+      </div>
+      <div class="svc-card reveal r4">
+        <span class="svc-ico">💡</span>
+        <div class="svc-name" data-es="Asesoría Logística" data-en="Logistics Advisory">Asesoría Logística</div>
+        <p class="svc-desc" data-es="Te guiamos en cada decisión logística — desde la elección del modo de transporte hasta los trámites aduaneros. Experiencia que se nota." data-en="We guide every logistics decision — from choosing the transport mode to customs procedures. Expertise you can feel.">Te guiamos en cada decisión logística — desde la elección del modo de transporte hasta los trámites aduaneros. Experiencia que se nota.</p>
+        <div class="svc-tags">
+          <span class="svc-tag" data-es="Consultoría" data-en="Consulting">Consultoría</span>
+          <span class="svc-tag" data-es="Trámites" data-en="Procedures">Trámites</span>
+          <span class="svc-tag">Incoterms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS BAND -->
+<div class="logistics-band">
+  <img src="Images/Logistics.jpg" alt="GSLOG Operations">
+  <div class="logistics-band-overlay"></div>
+  <div class="logistics-band-content reveal">
+    <h2 data-es="Operamos con precisión en cada etapa" data-en="We operate with precision at every stage">Operamos con precisión en cada etapa</h2>
+    <p data-es="Desde el origen hasta la entrega final — tu carga está en manos expertas." data-en="From origin to final delivery — your cargo is in expert hands.">Desde el origen hasta la entrega final — tu carga está en manos expertas.</p>
+  </div>
+</div>
+
+<!-- ROUTES -->
+<section class="routes" id="routes">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Cobertura Global" data-en="Global Coverage">Cobertura Global</div>
+      <h2 class="sec-title" data-es="Nuestras Rutas" data-en="Our Routes">Nuestras Rutas</h2>
+      <p class="sec-sub" data-es="Conectamos Perú con el mundo" data-en="Connecting Peru to the world">Conectamos Perú con el mundo</p>
+    </div>
+    <div class="rte-grid">
+      <div class="rte-card reveal r1">
+        <div class="rte-flags">🇨🇳 → 🇵🇪</div>
+        <div class="rte-name">China → Perú</div>
+        <div class="rte-time" data-es="Marítima y Aérea · 25-35 días mar / 5-7 días aéreo" data-en="Maritime & Air · 25-35 days sea / 5-7 days air">Marítima y Aérea · 25-35 días mar / 5-7 días aéreo</div>
+      </div>
+      <div class="rte-card reveal r2">
+        <div class="rte-flags">🇺🇸 → 🇵🇪</div>
+        <div class="rte-name" data-es="EE.UU. → Perú" data-en="USA → Peru">EE.UU. → Perú</div>
+        <div class="rte-time" data-es="Marítima directa · 15-20 días" data-en="Direct maritime · 15-20 days">Marítima directa · 15-20 días</div>
+      </div>
+      <div class="rte-card reveal r3">
+        <div class="rte-flags">🇩🇪 → 🇵🇪</div>
+        <div class="rte-name" data-es="Alemania → Perú" data-en="Germany → Peru">Alemania → Perú</div>
+        <div class="rte-time" data-es="Marítima vía Europa · 25-30 días" data-en="Maritime via Europe · 25-30 days">Marítima vía Europa · 25-30 días</div>
+      </div>
+      <div class="rte-card reveal r1">
+        <div class="rte-flags">🇮🇹 → 🇵🇪</div>
+        <div class="rte-name" data-es="Italia → Perú" data-en="Italy → Peru">Italia → Perú</div>
+        <div class="rte-time" data-es="Marítima · 28-35 días" data-en="Maritime · 28-35 days">Marítima · 28-35 días</div>
+      </div>
+      <div class="rte-card reveal r2">
+        <div class="rte-flags">🇵🇪 → 🇦🇷</div>
+        <div class="rte-name" data-es="Perú → Argentina" data-en="Peru → Argentina">Perú → Argentina</div>
+        <div class="rte-time" data-es="Exportación aérea directa · 3 días" data-en="Direct air export · 3 days">Exportación aérea directa · 3 días</div>
+      </div>
+      <div class="rte-card cta reveal r3" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">
+        <div class="rte-flags">🌎</div>
+        <div class="rte-cta-txt" data-es="¿Tu ruta no está aquí?" data-en="Don't see your route?">¿Tu ruta no está aquí?</div>
+        <span class="rte-btn" data-es="Consúltanos" data-en="Ask Us">Consúltanos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section class="tracking" id="tracking">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="En tiempo real" data-en="Real time">En tiempo real</div>
+      <h2 class="sec-title" data-es="Rastrea tu Envío" data-en="Track Your Shipment">Rastrea tu Envío</h2>
+      <p class="sec-sub" data-es="Sigue el estado de tu carga en tiempo real" data-en="Follow your cargo status in real time">Sigue el estado de tu carga en tiempo real</p>
+    </div>
+    <div class="trk-wrap reveal">
+      <div class="trk-form">
+        <input class="trk-input" id="trk-input" type="text"
+          data-ph-es="Ingresa tu número de guía…"
+          data-ph-en="Enter your tracking number…"
+          placeholder="Ingresa tu número de guía…"
+          onkeydown="if(event.key==='Enter')doTrack()">
+        <button class="trk-btn" onclick="doTrack()" data-es="Rastrear" data-en="Track">Rastrear</button>
+      </div>
+      <p class="trk-hint">
+        <span data-es="Números de prueba:" data-en="Demo numbers:">Números de prueba:</span>
+        <b onclick="fillTrack('GS-2024-CN-0847')">GS-2024-CN-0847</b> ·
+        <b onclick="fillTrack('GS-2024-CN-1203')">GS-2024-CN-1203</b>
+      </p>
+    </div>
+    <div class="trk-spinner" id="trk-spinner">
+      <div class="spin"></div>
+      <p style="font-family:var(--fb);color:var(--mu);font-size:.85rem" data-es="Buscando tu envío…" data-en="Looking up your shipment…">Buscando tu envío…</p>
+    </div>
+    <div class="trk-result" id="trk-result">
+      <div class="ship-card">
+        <div class="ship-hd">
+          <div>
+            <div class="ship-num" id="ship-num"></div>
+            <div style="font-family:var(--fb);font-size:.8rem;color:var(--mu);margin-top:4px" id="ship-route"></div>
+          </div>
+          <div class="ship-badge" id="ship-badge"></div>
+        </div>
+        <div class="ship-meta" id="ship-meta"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+    <div class="trk-err" id="trk-err">
+      <p id="trk-err-msg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Respuesta en 24h" data-en="Response within 24h">Respuesta en 24h</div>
+      <h2 class="sec-title" data-es="Cotiza tu Envío" data-en="Get a Freight Quote">Cotiza tu Envío</h2>
+      <p class="sec-sub" data-es="Cuéntanos sobre tu carga y te enviamos una cotización en menos de 24 horas" data-en="Tell us about your cargo and we'll send a quote within 24 hours">Cuéntanos sobre tu carga y te enviamos una cotización en menos de 24 horas</p>
+    </div>
+    <form class="qform reveal" id="quote-form" onsubmit="submitQuote(event)">
+      <div class="frow">
+        <div class="fg">
+          <label class="flbl" data-es="Nombre completo" data-en="Full name">Nombre completo</label>
+          <input class="fc" type="text" required
+            data-ph-es="Tu nombre" data-ph-en="Your name" placeholder="Tu nombre">
+        </div>
+        <div class="fg">
+          <label class="flbl" data-es="Empresa" data-en="Company">Empresa</label>
+          <input class="fc" type="text" required
+            data-ph-es="Nombre de tu empresa" data-ph-en="Company name" placeholder="Nombre de tu empresa">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="flbl" data-es="Correo electrónico" data-en="Email">Correo electrónico</label>
+          <input class="fc" type="email" required
+            data-ph-es="correo@empresa.com" data-ph-en="email@company.com" placeholder="correo@empresa.com">
+        </div>
+        <div class="fg">
+          <label class="flbl">WhatsApp</label>
+          <input class="fc" type="tel"
+            data-ph-es="+51 999 000 000" data-ph-en="+1 555 000 0000" placeholder="+51 999 000 000">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="flbl" data-es="Origen de la carga" data-en="Cargo origin">Origen de la carga</label>
+          <select class="fc">
+            <option value="" data-es="Seleccionar…" data-en="Select…">Seleccionar…</option>
+            <option value="cn">China</option>
+            <option value="us" data-es="EE.UU." data-en="USA">EE.UU.</option>
+            <option value="de" data-es="Alemania" data-en="Germany">Alemania</option>
+            <option value="it" data-es="Italia" data-en="Italy">Italia</option>
+            <option value="other" data-es="Otro" data-en="Other">Otro</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flbl" data-es="Destino" data-en="Destination">Destino</label>
+          <select class="fc">
+            <option value="" data-es="Seleccionar…" data-en="Select…">Seleccionar…</option>
+            <option value="pe">Lima, Perú</option>
+            <option value="ar">Buenos Aires, Argentina</option>
+            <option value="other" data-es="Otro" data-en="Other">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="flbl" data-es="Tipo de transporte" data-en="Transport type">Tipo de transporte</label>
+        <div class="rg">
+          <label class="rl"><input type="radio" name="transport" value="maritime"><span data-es="Marítimo" data-en="Maritime">Marítimo</span></label>
+          <label class="rl"><input type="radio" name="transport" value="air"><span data-es="Aéreo" data-en="Air">Aéreo</span></label>
+          <label class="rl"><input type="radio" name="transport" value="ground"><span data-es="Terrestre" data-en="Ground">Terrestre</span></label>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="flbl" data-es="Tipo de servicio" data-en="Service type">Tipo de servicio</label>
+        <div class="rg">
+          <label class="rl"><input type="radio" name="service" value="fcl"><span>FCL</span></label>
+          <label class="rl"><input type="radio" name="service" value="lcl"><span>LCL</span></label>
+          <label class="rl"><input type="radio" name="service" value="express"><span>Express</span></label>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="flbl" data-es="Peso aproximado (kg)" data-en="Approximate weight (kg)">Peso aproximado (kg)</label>
+          <input class="fc" type="number" min="0"
+            data-ph-es="Ej. 1500" data-ph-en="E.g. 1500" placeholder="Ej. 1500">
+        </div>
+        <div class="fg" style="grid-column:1/-1">
+          <label class="flbl" data-es="Descripción de la carga" data-en="Cargo description">Descripción de la carga</label>
+          <textarea class="fc"
+            data-ph-es="¿Qué tipo de mercancía vas a importar o exportar?" data-ph-en="What type of goods are you importing or exporting?" placeholder="¿Qué tipo de mercancía vas a importar o exportar?"></textarea>
+        </div>
+      </div>
+      <div class="fsub">
+        <button type="submit" class="btn-pk" data-es="Solicitar Cotización →" data-en="Request Quote →">Solicitar Cotización →</button>
+      </div>
+      <div class="fsuccess" id="form-success">
+        <p id="form-success-msg" data-es="¡Gracias! Recibirás tu cotización en menos de 24 horas en tu WhatsApp y correo." data-en="Thank you! You'll receive your quote within 24 hours on WhatsApp and email.">¡Gracias! Recibirás tu cotización en menos de 24 horas en tu WhatsApp y correo.</p>
+      </div>
+    </form>
+    <!-- GHL CHATBOT EMBED: Paste GoHighLevel chatbot embed code here -->
+  </div>
+</section>
+
+<!-- WHY GSLOG -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Nuestra diferencia" data-en="Our difference">Nuestra diferencia</div>
+      <h2 class="sec-title dk" data-es="¿Por qué elegirnos?" data-en="Why choose us?">¿Por qué elegirnos?</h2>
+      <p class="sec-sub dk" data-es="13 años de trayectoria respaldan cada decisión que tomamos para tu carga." data-en="13 years of track record back every decision we make for your cargo.">13 años de trayectoria respaldan cada decisión que tomamos para tu carga.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal r1">
+        <span class="why-ico">🏆</span>
+        <div class="why-ttl" data-es="13 Años de Experiencia" data-en="13 Years of Experience">13 Años de Experiencia</div>
+        <p class="why-desc" data-es="Solidez, confianza y un historial probado en logística internacional. Cada importación es respaldada por más de una década de conocimiento del sector." data-en="Stability, trust, and a proven track record in international logistics. Every import is backed by over a decade of industry knowledge.">Solidez, confianza y un historial probado en logística internacional. Cada importación es respaldada por más de una década de conocimiento del sector.</p>
+      </div>
+      <div class="why-card reveal r2">
+        <span class="why-ico">🔒</span>
+        <div class="why-ttl" data-es="Certificación BASC" data-en="BASC Certified">Certificación BASC</div>
+        <p class="why-desc" data-es="Seguridad y control en cada etapa de tu cadena de suministro. Operamos bajo los más altos estándares internacionales de seguridad en comercio exterior." data-en="Security and control at every stage of your supply chain. We operate under the highest international standards for trade security.">Seguridad y control en cada etapa de tu cadena de suministro. Operamos bajo los más altos estándares internacionales de seguridad en comercio exterior.</p>
+      </div>
+      <div class="why-card reveal r3">
+        <span class="why-ico">🌐</span>
+        <div class="why-ttl" data-es="Cobertura Global" data-en="Global Coverage">Cobertura Global</div>
+        <p class="why-desc" data-es="Conectamos Perú con más de 50 países en todos los continentes. Tu carga siempre tiene una ruta — nosotros nos encargamos de encontrarla." data-en="We connect Peru with 50+ countries across all continents. Your cargo always has a route — we make sure to find it.">Conectamos Perú con más de 50 países en todos los continentes. Tu carga siempre tiene una ruta — nosotros nos encargamos de encontrarla.</p>
+      </div>
+      <div class="why-card reveal r4">
+        <span class="why-ico">🤝</span>
+        <div class="why-ttl" data-es="Socio Estratégico" data-en="Strategic Partner">Socio Estratégico</div>
+        <p class="why-desc" data-es="No somos solo un proveedor — somos parte de tu equipo. Entendemos tu negocio y trabajamos para que tu logística sea una ventaja competitiva." data-en="We're not just a provider — we're part of your team. We understand your business and work to make your logistics a competitive advantage.">No somos solo un proveedor — somos parte de tu equipo. Entendemos tu negocio y trabajamos para que tu logística sea una ventaja competitiva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Clientes reales" data-en="Real clients">Clientes reales</div>
+      <h2 class="sec-title" data-es="Voces de Confianza" data-en="Voices of Trust">Voces de Confianza</h2>
+      <p class="sec-sub" data-es="Lo que dicen quienes confían su carga a GSLOG año tras año." data-en="What those who trust GSLOG with their cargo year after year have to say.">Lo que dicen quienes confían su carga a GSLOG año tras año.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal r1">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt" data-es="&quot;Llevamos años trabajando con GSLOG y cada importación ha sido una experiencia sin sobresaltos. Su equipo responde rápido, domina los procesos aduaneros y siempre nos mantiene informados. Eso no es fácil de encontrar.&quot;" data-en="&quot;We've worked with GSLOG for years and every import has been a smooth experience. Their team responds quickly, masters customs procedures, and always keeps us informed. That's not easy to find.&quot;">"Llevamos años trabajando con GSLOG y cada importación ha sido una experiencia sin sobresaltos. Su equipo responde rápido, domina los procesos aduaneros y siempre nos mantiene informados. Eso no es fácil de encontrar."</p>
+        <div class="test-author">
+          <div class="auth-name">Milagros Purizaga</div>
+          <div class="auth-role" data-es="Coordinadora de Compras" data-en="Purchasing Coordinator">Coordinadora de Compras</div>
+          <div class="auth-co">Antalis TFM SA</div>
+        </div>
+      </div>
+      <div class="test-card reveal r2">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt" data-es="&quot;Nueve años confiándoles nuestras importaciones lo dice todo. GSLOG no es solo un agente de carga — es un socio real que entiende nuestro negocio y trabaja para que todo llegue a tiempo y en perfecto orden.&quot;" data-en="&quot;Nine years trusting them with our imports says it all. GSLOG isn't just a freight agent — they're a true partner who understands our business and ensures everything arrives on time and in perfect order.&quot;">"Nueve años confiándoles nuestras importaciones lo dice todo. GSLOG no es solo un agente de carga — es un socio real que entiende nuestro negocio y trabaja para que todo llegue a tiempo y en perfecto orden."</p>
+        <div class="test-author">
+          <div class="auth-name">Angela Torres</div>
+          <div class="auth-role" data-es="Coordinadora de Importaciones" data-en="Import Coordinator">Coordinadora de Importaciones</div>
+          <div class="auth-co">Framec Import SRL</div>
+        </div>
+      </div>
+      <div class="test-card reveal r3">
+        <div class="stars">★★★★★</div>
+        <p class="test-txt" data-es="&quot;Lo que más valoro de GSLOG es su constancia. En nueve años nunca me han fallado. Siempre hay alguien disponible para resolver cualquier inconveniente, y en este sector eso vale oro.&quot;" data-en="&quot;What I value most about GSLOG is their consistency. In nine years, they've never let me down. There's always someone available to resolve any issue, and in this industry that's worth its weight in gold.&quot;">"Lo que más valoro de GSLOG es su constancia. En nueve años nunca me han fallado. Siempre hay alguien disponible para resolver cualquier inconveniente, y en este sector eso vale oro."</p>
+        <div class="test-author">
+          <div class="auth-name">Dayse Saavedra</div>
+          <div class="auth-role" data-es="Encargada de Importaciones" data-en="Imports Manager">Encargada de Importaciones</div>
+          <div class="auth-co">Promos Peru SAC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="El equipo" data-en="The team">El equipo</div>
+      <h2 class="sec-title dk" data-es="Nuestro Equipo" data-en="Our Team">Nuestro Equipo</h2>
+      <p class="sec-sub dk" data-es="Profesionales comprometidos con tu carga" data-en="Professionals committed to your cargo">Profesionales comprometidos con tu carga</p>
+    </div>
+    <div class="team-photo-wrap reveal">
+      <img src="Images/Equipo-min.png" alt="Equipo GSLOG" class="team-group-photo">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-hd reveal">
+      <div class="sec-tag" data-es="Hablemos" data-en="Let's talk">Hablemos</div>
+      <h2 class="sec-title" data-es="Contáctanos" data-en="Contact Us">Contáctanos</h2>
+      <p class="sec-sub" data-es="Estamos listos para mover tu carga al siguiente nivel." data-en="We're ready to take your cargo to the next level.">Estamos listos para mover tu carga al siguiente nivel.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info reveal">
+        <h3 data-es="Información de Contacto" data-en="Contact Information">Información de Contacto</h3>
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div class="c-detail">
+            <div class="c-lbl" data-es="Teléfono" data-en="Phone">Teléfono</div>
+            <div class="c-val"><a href="tel:+5115621946">+51 1 562 1946</a> / <a href="tel:+51970124977">+51 970 124 977</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">💬</div>
+          <div class="c-detail">
+            <div class="c-lbl">WhatsApp</div>
+            <div class="c-val"><a href="https://wa.me/51970124977" target="_blank">+51 970 124 977</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">✉️</div>
+          <div class="c-detail">
+            <div class="c-lbl" data-es="Correo" data-en="Email">Correo</div>
+            <div class="c-val"><a href="mailto:comercial@gslog.pe">comercial@gslog.pe</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div class="c-detail">
+            <div class="c-lbl" data-es="Dirección" data-en="Address">Dirección</div>
+            <div class="c-val">Jr. De La Roca Vergallo 493, Of. 910<br>Magdalena del Mar, Lima, Perú</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div class="c-detail">
+            <div class="c-lbl" data-es="Horario" data-en="Hours">Horario</div>
+            <div class="c-val" data-es="Lun – Vie: 8:00am – 5:00pm" data-en="Mon – Fri: 8:00am – 5:00pm">Lun – Vie: 8:00am – 5:00pm</div>
+          </div>
+        </div>
+        <div style="margin-top:28px">
+          <a href="https://wa.me/51970124977" target="_blank" class="btn-pk">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="white" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-es="Escribir por WhatsApp" data-en="Message on WhatsApp">Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal r2">
+        <div class="map-box">
+          <div class="map-ico">🗺️</div>
+          <p class="map-addr">Jr. De La Roca Vergallo 493, Of. 910<br>Magdalena del Mar, Lima, Perú</p>
+          <a href="https://www.google.com/maps/search/Jr.+De+La+Roca+Vergallo+493+Magdalena+del+Mar+Lima" target="_blank" class="map-link">
+            📍 <span data-es="Ver en Google Maps" data-en="View on Google Maps">Ver en Google Maps</span>
+          </a>
+        </div>
+        <!-- GHL CHATBOT EMBED: Paste GoHighLevel chatbot embed code here -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-main">
+    <div class="foot-brand">
+      <img src="Brand Assets/gslog_logo_1-300x140.png" alt="GSLOG" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="foot-logo" style="display:none">
+        <div class="foot-logo-name">gslog</div>
+        <span class="foot-logo-sub">Freight Forwarder</span>
+      </div>
+      <p class="foot-blurb" data-es="Agencia de carga internacional con más de 13 años conectando empresas peruanas con el mundo. Marítimo, aéreo y terrestre." data-en="International freight agency with 13+ years connecting Peruvian businesses with the world. Maritime, air, and ground.">Agencia de carga internacional con más de 13 años conectando empresas peruanas con el mundo. Marítimo, aéreo y terrestre.</p>
+      <p class="foot-follow-lbl" data-es="Síguenos" data-en="Follow Us">Síguenos</p>
+      <div class="foot-social">
+        <a href="https://pe.linkedin.com/company/gslog" target="_blank" class="soc" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/gslogperu?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="soc" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/gslog/" target="_blank" class="soc" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+      <div class="foot-members">
+        <p class="foot-member-lbl" data-es="Miembro de:" data-en="Member of:">Miembro de:</p>
+        <div class="foot-member-logos">
+          <img src="Images/Logo_aacci-150x150.png" alt="AACCI" class="member-logo">
+          <img src="Images/Logo_gkf-150x150.png" alt="Global Key Family Network" class="member-logo">
+        </div>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4 data-es="Servicios" data-en="Services">Servicios</h4>
+      <ul class="foot-links">
+        <li><a href="#services" data-es="Transporte Internacional" data-en="International Cargo">Transporte Internacional</a></li>
+        <li><a href="#services" data-es="Logística Integral" data-en="Comprehensive Logistics">Logística Integral</a></li>
+        <li><a href="#services" data-es="Seguro de Carga" data-en="Cargo Insurance">Seguro de Carga</a></li>
+        <li><a href="#services" data-es="Asesoría" data-en="Advisory">Asesoría</a></li>
+        <li><a href="#tracking" data-es="Rastrear Envío" data-en="Track Shipment">Rastrear Envío</a></li>
+        <li><a href="#quote" data-es="Cotizar" data-en="Get Quote">Cotizar</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4 data-es="Contacto" data-en="Contact">Contacto</h4>
+      <p class="foot-ci"><a href="tel:+5115621946">+51 1 562 1946</a></p>
+      <p class="foot-ci"><a href="tel:+51970124977">+51 970 124 977</a></p>
+      <p class="foot-ci"><a href="mailto:comercial@gslog.pe">comercial@gslog.pe</a></p>
+      <p class="foot-ci">Jr. De La Roca Vergallo 493, Of. 910, Magdalena del Mar, Lima</p>
+      <p class="foot-ci" data-es="Lun–Vie: 8am–5pm" data-en="Mon–Fri: 8am–5pm">Lun–Vie: 8am–5pm</p>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <p class="foot-copy" data-es="© 2025 GSLOG — G &amp; S Logistics S.A.C. Todos los derechos reservados. | RUC: 20552107137" data-en="© 2025 GSLOG — G &amp; S Logistics S.A.C. All rights reserved. | RUC: 20552107137">© 2025 GSLOG — G &amp; S Logistics S.A.C. Todos los derechos reservados. | RUC: 20552107137</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/51970124977" target="_blank" class="float-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- GHL CHATBOT EMBED: Paste GoHighLevel chatbot embed code here -->
+
+<script>
+// ===== DATA =====
+var currentLang = 'es';
+
+var shipments = {
+  'GS-2024-CN-0847': {
+    route: { es:'Shanghai, China 🇨🇳 → Puerto del Callao, Lima, Perú 🇵🇪', en:'Shanghai, China 🇨🇳 → Callao Port, Lima, Peru 🇵🇪' },
+    status: 'transit',
+    badge: { es:'En Tránsito', en:'In Transit' },
+    meta: [
+      { lbl:{ es:'Cliente', en:'Client' }, val:'Importaciones del Pacífico S.A.C.' },
+      { lbl:{ es:'Descripción', en:'Description' }, val:{ es:'Electrónicos y componentes industriales', en:'Electronics and industrial components' } },
+      { lbl:{ es:'Peso / Volumen', en:'Weight / Volume' }, val:'2,450 kg · 18 CBM' },
+      { lbl:{ es:'Modo', en:'Mode' }, val:{ es:"Marítimo — FCL 20'", en:"Maritime — FCL 20'" } }
+    ],
+    steps: [
+      { done:true,  lbl:{ es:'Carga Recibida — Almacén Shanghai', en:'Cargo Received — Shanghai Warehouse' }, date:'Jan 15, 2024' },
+      { done:true,  lbl:{ es:'Recogida en Puerto — Shanghai', en:'Picked Up at Port — Shanghai' }, date:'Jan 18, 2024' },
+      { done:true,  lbl:{ es:'Zarpó de Shanghai', en:'Departed Shanghai' }, date:'Jan 20, 2024' },
+      { now:true,   lbl:{ es:'En Tránsito — Océano Pacífico', en:'In Transit — Pacific Ocean' }, date:'' },
+      { done:false, lbl:{ es:'Llegada Puerto del Callao, Lima', en:'Arriving Callao Port, Lima' }, date:'Est. Feb 18, 2024' },
+      { done:false, lbl:{ es:'Trámites Aduaneros', en:'Customs Clearance' }, date:'Est. Feb 20, 2024' },
+      { done:false, lbl:{ es:'Entregado al Cliente', en:'Delivered to Client' }, date:'Est. Feb 22, 2024' }
+    ]
+  },
+  'GS-2024-CN-1203': {
+    route: { es:'Shanghai, China 🇨🇳 → Buenos Aires, Argentina 🇦🇷', en:'Shanghai, China 🇨🇳 → Buenos Aires, Argentina 🇦🇷' },
+    status: 'arriving',
+    badge: { es:'Llegando Pronto', en:'Arriving Soon' },
+    meta: [
+      { lbl:{ es:'Cliente', en:'Client' }, val:'Comercializadora Sur S.R.L.' },
+      { lbl:{ es:'Descripción', en:'Description' }, val:{ es:'Maquinaria y equipos de manufactura', en:'Manufacturing machinery and equipment' } },
+      { lbl:{ es:'Peso / Volumen', en:'Weight / Volume' }, val:'8,200 kg · 42 CBM' },
+      { lbl:{ es:'Modo', en:'Mode' }, val:{ es:"Marítimo — FCL 40'", en:"Maritime — FCL 40'" } }
+    ],
+    steps: [
+      { done:true,  lbl:{ es:'Carga Recibida — Almacén Shanghai', en:'Cargo Received — Shanghai Warehouse' }, date:'Feb 1, 2024' },
+      { done:true,  lbl:{ es:'Recogida en Puerto — Shanghai', en:'Picked Up at Port — Shanghai' }, date:'Feb 4, 2024' },
+      { done:true,  lbl:{ es:'Zarpó de Shanghai', en:'Departed Shanghai' }, date:'Feb 6, 2024' },
+      { done:true,  lbl:{ es:'En Tránsito — Océano Pacífico e Índico', en:'In Transit — Pacific & Indian Ocean' }, date:'Feb 20, 2024' },
+      { now:true,   lbl:{ es:'Llegando Puerto de Buenos Aires', en:'Arriving Buenos Aires Port' }, date:'' },
+      { done:false, lbl:{ es:'Trámites Aduaneros — Argentina', en:'Customs Clearance — Argentina' }, date:'Est. Mar 8, 2024' },
+      { done:false, lbl:{ es:'Entregado al Cliente', en:'Delivered to Client' }, date:'Est. Mar 10, 2024' }
+    ]
+  }
+};
+
+// ===== LANGUAGE =====
+function toggleLang() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  applyLang();
+}
+
+function applyLang() {
+  var l = currentLang;
+  document.querySelectorAll('[data-es]').forEach(function(el) {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    if (el.dataset[l]) el.textContent = el.dataset[l];
+  });
+  // placeholders
+  document.querySelectorAll('[data-ph-es]').forEach(function(el) {
+    el.placeholder = l === 'es' ? el.dataset.phEs : el.dataset.phEn;
+  });
+  // tracking input placeholder
+  var ti = document.getElementById('trk-input');
+  if (ti) ti.placeholder = l === 'es' ? 'Ingresa tu número de guía…' : 'Enter your tracking number…';
+  // lang toggle
+  document.getElementById('lang-es').className = l === 'es' ? 'lang-active' : '';
+  document.getElementById('lang-en').className = l === 'en' ? 'lang-active' : '';
+  // html lang
+  document.documentElement.lang = l;
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ===== MOBILE MENU =====
+function toggleMenu() {
+  var mm = document.getElementById('mobile-menu');
+  var ham = document.getElementById('ham');
+  var open = mm.classList.toggle('open');
+  ham.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== STATS COUNTER =====
+var counted = false;
+function runCounters() {
+  if (counted) return;
+  counted = true;
+  document.querySelectorAll('.count').forEach(function(el) {
+    var target = parseInt(el.dataset.target, 10);
+    var duration = 1800;
+    var step = target > 100 ? 10 : 1;
+    var interval = Math.floor(duration / (target / step));
+    var cur = 0;
+    var t = setInterval(function() {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur;
+      if (cur >= target) clearInterval(t);
+    }, interval);
+  });
+}
+
+// ===== SCROLL REVEALS =====
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      if (e.target.closest('.hero-stats')) runCounters();
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+io.observe(document.querySelector('.hero-stats'));
+
+// ===== TRACKING =====
+function fillTrack(num) {
+  document.getElementById('trk-input').value = num;
+  doTrack();
+}
+
+function doTrack() {
+  var val = document.getElementById('trk-input').value.trim().toUpperCase();
+  var spinner = document.getElementById('trk-spinner');
+  var result = document.getElementById('trk-result');
+  var err = document.getElementById('trk-err');
+
+  result.classList.remove('on');
+  err.classList.remove('on');
+  spinner.classList.add('on');
+
+  setTimeout(function() {
+    spinner.classList.remove('on');
+    var data = shipments[val];
+    if (data) {
+      renderShipment(val, data);
+      result.classList.add('on');
+      animateTimeline();
+    } else {
+      var l = currentLang;
+      document.getElementById('trk-err-msg').innerHTML = l === 'es'
+        ? 'Número no encontrado. Números de prueba: <b>GS-2024-CN-0847</b> o <b>GS-2024-CN-1203</b>'
+        : 'Number not found. Demo numbers: <b>GS-2024-CN-0847</b> or <b>GS-2024-CN-1203</b>';
+      err.classList.add('on');
+    }
+  }, 1500);
+}
+
+function t(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[currentLang] || obj.es || '';
+}
+
+function renderShipment(num, data) {
+  var l = currentLang;
+  document.getElementById('ship-num').textContent = num;
+  document.getElementById('ship-route').textContent = t(data.route);
+  var badge = document.getElementById('ship-badge');
+  badge.textContent = t(data.badge);
+  badge.className = 'ship-badge ' + (data.status === 'transit' ? 'badge-transit' : 'badge-arriving');
+  var meta = document.getElementById('ship-meta');
+  meta.innerHTML = data.meta.map(function(m) {
+    return '<div class="meta-item"><div class="meta-lbl">' + t(m.lbl) + '</div><div class="meta-val">' + t(m.val) + '</div></div>';
+  }).join('');
+  var tl = document.getElementById('timeline');
+  tl.innerHTML = data.steps.map(function(s, i) {
+    var cls = s.done ? 'done' : (s.now ? 'now' : 'wait');
+    var ico = s.done ? '✓' : (s.now ? '●' : '○');
+    var isLast = i === data.steps.length - 1;
+    var lineHtml = isLast ? '' : '<div class="tl-line ' + (s.done ? 'done' : '') + '"></div>';
+    return '<div class="tl-step ' + cls + '" data-idx="' + i + '">' +
+      '<div class="tl-ico"><div class="tl-dot ' + cls + '">' + ico + '</div>' + lineHtml + '</div>' +
+      '<div class="tl-body"><div class="tl-title">' + t(s.lbl) + '</div>' +
+      (s.date ? '<div class="tl-date">' + s.date + '</div>' : '') +
+      '</div></div>';
+  }).join('');
+}
+
+function animateTimeline() {
+  var steps = document.querySelectorAll('.tl-step');
+  steps.forEach(function(s, i) {
+    setTimeout(function() { s.classList.add('on'); }, i * 320);
+  });
+}
+
+// ===== HERO SLIDER =====
+var sliderIndex = 0;
+var sliderTimer;
+
+function showSlide(n) {
+  var slides = document.querySelectorAll('.hero-slide');
+  var dots = document.querySelectorAll('.dot');
+  sliderIndex = (n + slides.length) % slides.length;
+  slides.forEach(function(s, i) { s.classList.toggle('active', i === sliderIndex); });
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === sliderIndex); });
+}
+
+function sliderMove(dir) {
+  clearInterval(sliderTimer);
+  showSlide(sliderIndex + dir);
+  startSlider();
+}
+
+function startSlider() {
+  sliderTimer = setInterval(function() { showSlide(sliderIndex + 1); }, 5000);
+}
+
+startSlider();
+
+// ===== QUOTE FORM =====
+function submitQuote(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('[type=submit]');
+  btn.textContent = currentLang === 'es' ? 'Enviando…' : 'Sending…';
+  btn.disabled = true;
+  setTimeout(function() {
+    var s = document.getElementById('form-success');
+    s.classList.add('on');
+    s.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    btn.textContent = currentLang === 'es' ? 'Solicitar Cotización →' : 'Request Quote →';
+    btn.disabled = false;
+  }, 1200);
+}
+</script>
+</body>
+</html>
